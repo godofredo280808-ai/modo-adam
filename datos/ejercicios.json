@@ -1,0 +1,746 @@
+{
+ "musculos": {
+  "lat": "Dorsal",
+  "bic": "Bíceps",
+  "tra": "Trapecio",
+  "delP": "Hombro de atrás",
+  "delA": "Hombro delantero",
+  "delL": "Hombro lateral",
+  "pecA": "Pecho alto",
+  "pecB": "Pecho bajo",
+  "tri": "Tríceps",
+  "ham": "Femoral",
+  "glu": "Glúteo",
+  "lum": "Lumbar",
+  "qua": "Cuádriceps",
+  "abd": "Abdomen",
+  "ant": "Antebrazo",
+  "gem": "Gemelo"
+ },
+ "ejercicios": [
+  {
+   "id": "dominadas",
+   "nombre": "Dominadas",
+   "grupo": "Espalda",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "lat"
+   ],
+   "ayuda": [
+    "bic",
+    "tra",
+    "delP"
+   ],
+   "rango": "repes_y_lastre",
+   "dibujo": "dibujos/ejercicios/dominadas.svg",
+   "medida": "repes"
+  },
+  {
+   "id": "jalon",
+   "nombre": "Jalón al pecho",
+   "grupo": "Espalda",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "lat"
+   ],
+   "ayuda": [
+    "bic",
+    "tra",
+    "delP"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/jalon.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "remo",
+   "nombre": "Remo con barra",
+   "grupo": "Espalda",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "lat",
+    "tra"
+   ],
+   "ayuda": [
+    "bic",
+    "delP"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/remo.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "remopolea",
+   "nombre": "Remo sentado cerrado",
+   "grupo": "Espalda",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "lat",
+    "tra"
+   ],
+   "ayuda": [
+    "bic",
+    "delP"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/remopolea.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "muerto",
+   "nombre": "Peso muerto",
+   "grupo": "Espalda",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "ham",
+    "glu",
+    "lum"
+   ],
+   "ayuda": [
+    "qua",
+    "lat",
+    "tra"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/muerto.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "encogimientos",
+   "nombre": "Encogimientos",
+   "grupo": "Espalda, trapecio",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "tra"
+   ],
+   "ayuda": [],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/encogimientos.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "remoab",
+   "nombre": "Remo sentado abierto",
+   "grupo": "Espalda y Hombro",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "tra",
+    "delP"
+   ],
+   "ayuda": [
+    "lat",
+    "bic"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/remoab.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "unamano",
+   "nombre": "Remo a una mano",
+   "grupo": "Espalda",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "lat"
+   ],
+   "ayuda": [
+    "tra",
+    "bic"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/unamano.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "banca",
+   "nombre": "Press de banca",
+   "grupo": "Pecho",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "pecB",
+    "pecA"
+   ],
+   "ayuda": [
+    "tri",
+    "delA"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/banca.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "inclinado",
+   "nombre": "Press inclinado con mancuernas",
+   "grupo": "Pecho alto",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "pecA"
+   ],
+   "ayuda": [
+    "delA",
+    "tri"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/inclinado.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "flexiones",
+   "nombre": "Flexiones",
+   "grupo": "Pecho",
+   "material": [
+    "sin material"
+   ],
+   "principal": [
+    "pecB",
+    "pecA"
+   ],
+   "ayuda": [
+    "tri",
+    "delA",
+    "abd"
+   ],
+   "rango": "repes",
+   "dibujo": "dibujos/ejercicios/flexiones.svg",
+   "medida": "repes"
+  },
+  {
+   "id": "fondos",
+   "nombre": "Fondos",
+   "grupo": "Pecho bajo y tríceps",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "pecB",
+    "tri"
+   ],
+   "ayuda": [
+    "delA"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/fondos.svg",
+   "medida": "repes"
+  },
+  {
+   "id": "aperturas",
+   "nombre": "Aperturas en polea",
+   "grupo": "Pecho",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "pecB",
+    "pecA"
+   ],
+   "ayuda": [
+    "delA"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/aperturas.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "militar",
+   "nombre": "Press militar",
+   "grupo": "Hombro",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "delA",
+    "delL"
+   ],
+   "ayuda": [
+    "tri"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/militar.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "laterales",
+   "nombre": "Elevaciones laterales",
+   "grupo": "Hombro lateral",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "delL"
+   ],
+   "ayuda": [],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/laterales.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "hombrosent",
+   "nombre": "Press de hombro sentado",
+   "grupo": "Hombro",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "delA",
+    "delL"
+   ],
+   "ayuda": [
+    "tri"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/hombrosent.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "latpolea",
+   "nombre": "Lateral en polea",
+   "grupo": "Hombro",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "delL"
+   ],
+   "ayuda": [],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/latpolea.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "curl",
+   "nombre": "Curl con mancuernas",
+   "grupo": "Bíceps",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "bic"
+   ],
+   "ayuda": [
+    "ant"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/curl.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "martillo",
+   "nombre": "Curl martillo",
+   "grupo": "Bíceps y antebrazo",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "bic",
+    "ant"
+   ],
+   "ayuda": [],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/martillo.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "curlez",
+   "nombre": "Curl con barra EZ",
+   "grupo": "Bíceps",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "bic"
+   ],
+   "ayuda": [
+    "ant"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/curlez.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "predicador",
+   "nombre": "Predicador a una mano",
+   "grupo": "Bíceps",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "bic"
+   ],
+   "ayuda": [
+    "ant"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/predicador.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "triceps",
+   "nombre": "Tríceps en polea, barra",
+   "grupo": "Tríceps",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "tri"
+   ],
+   "ayuda": [],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/triceps.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "trisobre",
+   "nombre": "Tríceps sobre la cabeza",
+   "grupo": "Tríceps",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "tri"
+   ],
+   "ayuda": [],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/trisobre.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "muneca",
+   "nombre": "Curl de muñeca",
+   "grupo": "Antebrazo",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "ant"
+   ],
+   "ayuda": [],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/muneca.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "sentadilla",
+   "nombre": "Sentadilla",
+   "grupo": "Cuádriceps y glúteo",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "qua",
+    "glu"
+   ],
+   "ayuda": [
+    "ham"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/sentadilla.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "zancada",
+   "nombre": "Zancadas",
+   "grupo": "Cuádriceps y glúteo",
+   "material": [
+    "poco material",
+    "sin material"
+   ],
+   "principal": [
+    "qua",
+    "glu"
+   ],
+   "ayuda": [
+    "ham"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/zancada.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "cuadriceps",
+   "nombre": "Extensión de cuádriceps",
+   "grupo": "Cuádriceps",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "qua"
+   ],
+   "ayuda": [],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/cuadriceps.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "goblet",
+   "nombre": "Sentadilla goblet",
+   "grupo": "Cuádriceps y Glúteo",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "qua",
+    "glu"
+   ],
+   "ayuda": [
+    "abd"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/goblet.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "bulgara",
+   "nombre": "Sentadilla búlgara",
+   "grupo": "Cuádriceps y Glúteo",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "qua",
+    "glu"
+   ],
+   "ayuda": [
+    "ham"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/bulgara.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "rumano",
+   "nombre": "Peso muerto rumano",
+   "grupo": "Femoral y glúteo",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "ham",
+    "glu"
+   ],
+   "ayuda": [
+    "lum"
+   ],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/rumano.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "femoral",
+   "nombre": "Curl femoral",
+   "grupo": "Femoral",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "ham"
+   ],
+   "ayuda": [
+    "gem"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/femoral.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "hipthrust",
+   "nombre": "Hip thrust",
+   "grupo": "Glúteo",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "glu"
+   ],
+   "ayuda": [
+    "ham"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/hipthrust.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "patada",
+   "nombre": "Patada de glúteo",
+   "grupo": "Glúteo",
+   "material": [
+    "sin material"
+   ],
+   "principal": [
+    "glu"
+   ],
+   "ayuda": [
+    "ham"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/patada.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "gemelos",
+   "nombre": "Gemelos de pie",
+   "grupo": "Gemelo",
+   "material": [
+    "poco material",
+    "sin material"
+   ],
+   "principal": [
+    "gem"
+   ],
+   "ayuda": [],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/gemelos.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "talones",
+   "nombre": "Talones en escalón, Smith",
+   "grupo": "Gemelo",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "gem"
+   ],
+   "ayuda": [],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/talones.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "crunch",
+   "nombre": "Crunch",
+   "grupo": "Abdomen",
+   "material": [
+    "sin material"
+   ],
+   "principal": [
+    "abd"
+   ],
+   "ayuda": [],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/crunch.svg",
+   "medida": "repes"
+  },
+  {
+   "id": "plancha",
+   "nombre": "Plancha",
+   "grupo": "Abdomen",
+   "material": [
+    "sin material"
+   ],
+   "principal": [
+    "abd"
+   ],
+   "ayuda": [
+    "delA"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/plancha.svg",
+   "medida": "tiempo"
+  },
+  {
+   "id": "cruncpolea",
+   "nombre": "Crunch en polea",
+   "grupo": "Abdomen",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "abd"
+   ],
+   "ayuda": [],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/cruncpolea.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "piernascolg",
+   "nombre": "Piernas rectas colgando",
+   "grupo": "Abdomen",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "abd"
+   ],
+   "ayuda": [
+    "qua"
+   ],
+   "rango": "repes",
+   "dibujo": "dibujos/ejercicios/piernascolg.svg",
+   "medida": "repes"
+  },
+  {
+   "id": "cinta",
+   "nombre": "Cinta con inclinación",
+   "grupo": "Cardio",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "gem",
+    "qua"
+   ],
+   "ayuda": [
+    "glu",
+    "ham"
+   ],
+   "rango": "cardio",
+   "dibujo": "dibujos/ejercicios/cinta.svg",
+   "medida": "cardio"
+  },
+  {
+   "id": "tricuerda",
+   "nombre": "Tríceps con cuerda",
+   "grupo": "Brazo",
+   "material": [
+    "máquina o polea"
+   ],
+   "principal": [
+    "tri"
+   ],
+   "ayuda": [],
+   "rango": "kilos",
+   "dibujo": "dibujos/ejercicios/tricuerda.svg",
+   "medida": "kilos_repes"
+  },
+  {
+   "id": "fondosab",
+   "nombre": "Fondos",
+   "grupo": "Pecho y Brazo",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "pecB",
+    "tri"
+   ],
+   "ayuda": [
+    "delA"
+   ],
+   "rango": "repes_y_lastre",
+   "dibujo": "dibujos/ejercicios/fondosab.svg",
+   "medida": "repes"
+  }
+ ]
+}

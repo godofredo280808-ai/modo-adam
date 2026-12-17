@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.claude/
+*.log
+# Claves de firma del APK: nunca al repositorio
+*.jks
+*.keystore
+keystore.properties
+# Notas y diseños: se quedan solo en el ordenador
+CLAUDE.md
+EMPIEZA-AQUI.txt
+diseno/

@@ -1,0 +1,79 @@
+{
+ "colores_rango": [
+  {
+   "id": "sub3",
+   "nombre": "Sub 3",
+   "base": "#8D92AD",
+   "luz": "#BFC3D6",
+   "sombra": "#5F6480",
+   "fondo": "#26273D"
+  },
+  {
+   "id": "sub5",
+   "nombre": "Sub 5",
+   "base": "#6C9AC6",
+   "luz": "#A9C9E6",
+   "sombra": "#426C96",
+   "fondo": "#1C3049"
+  },
+  {
+   "id": "ltn",
+   "nombre": "LTN",
+   "base": "#4B7DFF",
+   "luz": "#93B1FF",
+   "sombra": "#2A52C6",
+   "fondo": "#1A2E75"
+  },
+  {
+   "id": "mtn",
+   "nombre": "MTN",
+   "base": "#22BDFF",
+   "luz": "#9AE3FF",
+   "sombra": "#0C7BC8",
+   "fondo": "#0A3D82"
+  },
+  {
+   "id": "htn",
+   "nombre": "HTN",
+   "base": "#6C5CFF",
+   "luz": "#A79DFF",
+   "sombra": "#4232CC",
+   "fondo": "#2A1C8C"
+  },
+  {
+   "id": "chadlite",
+   "nombre": "Chadlite",
+   "base": "#A05CFF",
+   "luz": "#CDA6FF",
+   "sombra": "#6A2BD0",
+   "fondo": "#40189A"
+  },
+  {
+   "id": "chad",
+   "nombre": "Chad",
+   "base": "#D45EFF",
+   "luz": "#F0B4FF",
+   "sombra": "#9527CF",
+   "fondo": "#560F8A"
+  },
+  {
+   "id": "trueadam",
+   "nombre": "True Adam",
+   "base": "#F4ECFF",
+   "luz": "#FFFFFE",
+   "sombra": "#A98BFF",
+   "fondo": "#5A1BE0"
+  }
+ ],
+ "fondo": "#0D0C1D",
+ "tarjeta": "#1A1932",
+ "tarjeta2": "#302E58",
+ "texto": "#F1F0FF",
+ "texto_flojo": "#B0AFCB",
+ "violeta": "#7C3BFF",
+ "violeta_claro": "#BE97FF",
+ "musculo_trabaja": "#FF2E63",
+ "musculo_ayuda": "#FF93AE",
+ "letra_titulos": "Oxanium",
+ "letra_texto": "Figtree"
+}

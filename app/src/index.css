@@ -1,0 +1,65 @@
+@import '@fontsource/oxanium/500.css';
+@import '@fontsource/oxanium/600.css';
+@import '@fontsource/oxanium/700.css';
+@import '@fontsource/oxanium/800.css';
+@import '@fontsource/figtree/400.css';
+@import '@fontsource/figtree/500.css';
+@import '@fontsource/figtree/600.css';
+@import '@fontsource/figtree/700.css';
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body, #root { margin: 0; height: 100%; background: #0D0C1D; }
+body {
+  color: #F1F0FF;
+  font-family: 'Figtree', sans-serif;
+  font-variant-numeric: tabular-nums;
+  overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none;
+}
+input, textarea { -webkit-user-select: text; user-select: text; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; padding: 0; background: none; }
+input:focus, textarea:focus { outline: 2px solid #7C3BFF; outline-offset: -2px; }
+a { color: inherit; text-decoration: none; }
+.tit { font-family: 'Oxanium', sans-serif; }
+
+.pantalla {
+  height: 100%; width: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+  padding-top: env(safe-area-inset-top);
+}
+.scroll { flex: 1; min-height: 0; min-width: 0; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+
+.tarjeta { border-radius: 22px; background: #1A1932; }
+.boton {
+  min-height: 54px; border-radius: 18px; padding: 0 16px; background: #302E58; color: #fff;
+  font-size: 17px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.boton.violeta { background: #7C3BFF; }
+.boton.blanco { background: #F1F0FF; color: #0D0C1D; }
+.boton-cuadro {
+  width: 46px; height: 46px; flex: none; border-radius: 16px; background: #1A1932;
+  display: flex; align-items: center; justify-content: center;
+}
+.flojo { color: #B0AFCB; }
+.fila-sep + .fila-sep { border-top: 1px solid #302E58; }
+
+.campo {
+  width: 100%; min-width: 0; min-height: 44px; border: 0; padding: 0; border-radius: 13px;
+  text-align: center; font-family: 'Oxanium', sans-serif; font-size: 21px; font-weight: 700;
+}
+.entrada {
+  width: 100%; min-height: 50px; border: 0; border-radius: 14px; background: #302E58; padding: 0 14px; font-size: 17px;
+}
+
+.capa {
+  position: absolute; inset: 0; background: rgba(5, 4, 16, .72); display: flex; align-items: flex-end; z-index: 30;
+  animation: aparece .15s ease;
+}
+.hoja {
+  width: 100%; background: #1A1932; border-radius: 26px 26px 0 0; padding: 18px 14px calc(18px + env(safe-area-inset-bottom));
+  max-height: 88%; overflow-y: auto; animation: sube .2s ease;
+}
+@keyframes aparece { from { opacity: 0 } }
+@keyframes sube { from { transform: translateY(40px); opacity: .5 } }

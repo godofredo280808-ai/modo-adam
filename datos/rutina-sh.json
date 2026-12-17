@@ -1,0 +1,210 @@
+{
+ "nombre": "SH",
+ "dias": [
+  {
+   "dia": "Lunes",
+   "nombre": "Upper",
+   "ejercicios": [
+    {
+     "id": "banca",
+     "series": 3,
+     "repes": 5
+    },
+    {
+     "id": "remoab",
+     "series": 3,
+     "repes": 10
+    },
+    {
+     "id": "hombrosent",
+     "series": 3,
+     "repes": 11
+    },
+    {
+     "id": "jalon",
+     "series": 3,
+     "repes": 12
+    },
+    {
+     "id": "laterales",
+     "series": 3,
+     "repes": 14
+    },
+    {
+     "id": "curl",
+     "series": 2,
+     "repes": 10
+    },
+    {
+     "id": "triceps",
+     "series": 2,
+     "repes": 16
+    },
+    {
+     "id": "cinta",
+     "minutos": 20
+    }
+   ]
+  },
+  {
+   "dia": "Martes",
+   "nombre": "Lower",
+   "ejercicios": [
+    {
+     "id": "sentadilla",
+     "series": 3,
+     "repes": 10
+    },
+    {
+     "id": "rumano",
+     "series": 4,
+     "repes": 10
+    },
+    {
+     "id": "goblet",
+     "series": 3,
+     "repes": 10
+    },
+    {
+     "id": "talones",
+     "series": 3,
+     "repes": 30
+    },
+    {
+     "id": "cruncpolea",
+     "series": 3,
+     "repes": 16
+    },
+    {
+     "id": "cinta",
+     "minutos": 15
+    }
+   ]
+  },
+  {
+   "dia": "Miércoles",
+   "nombre": "Push",
+   "ejercicios": [
+    {
+     "id": "inclinado",
+     "series": 3,
+     "repes": 10
+    },
+    {
+     "id": "fondosab",
+     "series": 3,
+     "repes": 20
+    },
+    {
+     "id": "aperturas",
+     "series": 3,
+     "repes": 8
+    },
+    {
+     "id": "latpolea",
+     "series": 4,
+     "repes": 9
+    },
+    {
+     "id": "trisobre",
+     "series": 3,
+     "repes": 10
+    },
+    {
+     "id": "tricuerda",
+     "series": 2,
+     "repes": 14
+    },
+    {
+     "id": "cinta",
+     "minutos": 20
+    }
+   ]
+  },
+  {
+   "dia": "Jueves",
+   "nombre": "Pull",
+   "ejercicios": [
+    {
+     "id": "dominadas",
+     "series": 3,
+     "repes": 6
+    },
+    {
+     "id": "unamano",
+     "series": 3,
+     "repes": 10
+    },
+    {
+     "id": "remopolea",
+     "series": 3,
+     "repes": 12
+    },
+    {
+     "id": "remoab",
+     "series": 3,
+     "repes": 10
+    },
+    {
+     "id": "curlez",
+     "series": 3,
+     "repes": 10
+    },
+    {
+     "id": "martillo",
+     "series": 2,
+     "repes": 8
+    },
+    {
+     "id": "cinta",
+     "minutos": 20
+    }
+   ]
+  },
+  {
+   "dia": "Viernes",
+   "nombre": "Legs",
+   "ejercicios": [
+    {
+     "id": "predicador",
+     "series": 3,
+     "repes": 12
+    },
+    {
+     "id": "tricuerda",
+     "series": 3,
+     "repes": 14
+    },
+    {
+     "id": "bulgara",
+     "series": 3,
+     "repes": 10
+    },
+    {
+     "id": "rumano",
+     "series": 3,
+     "repes": 10
+    },
+    {
+     "id": "goblet",
+     "series": 3,
+     "repes": 10
+    },
+    {
+     "id": "talones",
+     "series": 4,
+     "repes": 30
+    },
+    {
+     "id": "piernascolg",
+     "series": 3,
+     "repes": 10
+    },
+    {
+     "id": "cinta",
+     "minutos": 15
+    }
+   ]
+  }
+ ]
+}
