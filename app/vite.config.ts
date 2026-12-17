@@ -10,7 +10,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'dibujos/**/*'],
+      includeAssets: ['icono.svg', 'apple-touch-icon.png', 'dibujos/**/*'],
       workbox: { globPatterns: ['**/*.{js,css,html,svg,json,woff2,png}'], maximumFileSizeToCacheInBytes: 5_000_000 },
       manifest: {
         name: NOMBRE_APP,
@@ -19,7 +19,13 @@ export default defineConfig({
         display: 'standalone',
         background_color: '#0D0C1D',
         theme_color: '#0D0C1D',
-        icons: [{ src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+        icons: [
+          { src: 'icono-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: 'icono-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: 'icono-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+        start_url: './',
+        scope: './',
       },
     }),
   ],
