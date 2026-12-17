@@ -81,6 +81,8 @@ export interface Activo {
 
 export interface Ajustes {
   clave: 'ajustes'
+  nombre?: string
+  nacimiento?: number // año
   sexo?: 'hombre' | 'mujer'
   pesoCorporal: number
   altura?: number

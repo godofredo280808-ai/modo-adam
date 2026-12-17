@@ -8,7 +8,21 @@
 @import '@fontsource/figtree/700.css';
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body, #root { margin: 0; height: 100%; background: #0D0C1D; }
+html, body, #root { margin: 0; height: 100%; }
+html { background: #0D0C1D; }
+body { background: transparent; }
+/* Fondo tipo galaxia: degradados de los colores de la app y estrellas, quieto al hacer scroll */
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    url('./assets/estrellas.svg') 0 0 / 400px 400px repeat,
+    radial-gradient(ellipse 90% 55% at 12% 4%, rgba(124, 59, 255, .38), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 96% 38%, rgba(63, 147, 255, .22), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 30% 78%, rgba(224, 77, 255, .16), transparent 70%),
+    radial-gradient(ellipse 90% 45% at 90% 104%, rgba(80, 40, 200, .35), transparent 70%),
+    linear-gradient(170deg, #120F2C 0%, #0D0C1D 45%, #0A0A1A 100%);
+}
+#root { position: relative; z-index: 0; }
 body {
   color: #F1F0FF;
   font-family: 'Figtree', sans-serif;

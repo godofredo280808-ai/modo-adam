@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useRef, useState } from 'react'
-import rutinaSH from '../datos/rutina-sh.json'
+import rutinaEjemplo from '../datos/rutina-sh.json'
 import { db, uid, type Carpeta, type Dia } from '../db'
 import { empezar } from '../logica/activo'
 import { ej, MUSCULOS, objetivoTexto } from '../logica/catalogo'
@@ -133,15 +133,15 @@ export function PantallaEntreno() {
         <Hoja onCerrar={() => setImportar(false)}>
           <div className="tit" style={{ fontSize: 22, fontWeight: 700, padding: '0 4px' }}>Empezar algo nuevo</div>
           <Opcion titulo="Entreno libre" sub="Vas añadiendo ejercicios sobre la marcha" onClick={async () => { await empezar(null); setImportar(false); ir({ p: 'activo' }) }} />
-          <Opcion titulo="Importar la rutina SH" sub="La rutina de Guillermo, 5 días" onClick={async () => { await importarSH(); setImportar(false) }} />
+          <Opcion titulo="Rutina de ejemplo" sub="5 días: Upper, Lower, Push, Pull y Legs. Luego la cambias a tu gusto" onClick={async () => { await importarEjemplo(); setImportar(false) }} />
         </Hoja>
       )}
     </div>
   )
 }
 
-export async function importarSH() {
-  const dias: Dia[] = rutinaSH.dias.map((d) => ({
+export async function importarEjemplo() {
+  const dias: Dia[] = rutinaEjemplo.dias.map((d) => ({
     uid: uid(), nombre: d.nombre, diaSemana: NOMBRES_DIA.indexOf(d.dia),
     ejercicios: d.ejercicios.map((e: { id: string; series?: number; repes?: number; minutos?: number; segundos?: number; descanso?: number }) => ({
       uid: uid(), id: e.id, series: e.series ?? 1, repes: e.repes, minutos: e.minutos, segundos: e.segundos,
@@ -149,7 +149,7 @@ export async function importarSH() {
     })),
   }))
   const hay = await db.carpetas.filter((c) => c.enUso).count()
-  await db.carpetas.add({ nombre: rutinaSH.nombre, dias, enUso: !hay, creada: Date.now(), dibujo: 'dominadas', color: '#4A1FB8' })
+  await db.carpetas.add({ nombre: 'Rutina de ejemplo', dias, enUso: !hay, creada: Date.now(), dibujo: 'dominadas', color: '#4A1FB8' })
 }
 
 // ---------- Carpeta abierta (B2) ----------

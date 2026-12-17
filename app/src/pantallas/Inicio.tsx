@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useRef, useState, type ReactNode } from 'react'
 import { NOMBRE_APP } from '../config'
-import { db, exportarCopia, guardarAjustes, importarCopia, pedirPersistencia } from '../db'
+import { db, type Ajustes, exportarCopia, guardarAjustes, importarCopia, pedirPersistencia } from '../db'
 import { fechaDe, racha } from '../logica/progreso'
 import { momentoAhora, sumar } from '../logica/comida'
 import { entrenoHoy, NOMBRES_DIA, diaSemana } from '../logica/semana'
@@ -9,7 +9,7 @@ import { useNav } from '../nav'
 import { T } from '../tema'
 import { BarraPestanas, Cabecera, fmtNum, Hoja, Titulo, useAjustes, useSesiones } from '../ui/comun'
 import { IcAjustes, IcBuscar, IcCodigo, IcFuego, IcReceta } from '../ui/Iconos'
-import { importarSH, TarjetaHoyToca } from './Entreno'
+import { TarjetaHoyToca } from './Entreno'
 import { Interruptor } from './Rutina'
 
 const KCAL_POR_PASO = 0.04
@@ -146,13 +146,17 @@ export function PantallaBienvenida() {
   const [sexo, setSexo] = useState<'hombre' | 'mujer'>()
   const [peso, setPeso] = useState('')
   const [altura, setAltura] = useState('')
-  const [rutina, setRutina] = useState<'vacia' | 'sh'>('vacia')
-  const listo = sexo && +peso > 30
+  const [nombre, setNombre] = useState('')
+  const [nacimiento, setNacimiento] = useState('')
+  const listo = nombre.trim() && sexo && +peso.replace(',', '.') > 30
   const empezar = async () => {
     pedirPersistencia()
-    await guardarAjustes({ sexo, pesoCorporal: +peso.replace(',', '.'), altura: +altura || undefined, listo: true })
+    const anio = +nacimiento
+    await guardarAjustes({
+      nombre: nombre.trim(), sexo, pesoCorporal: +peso.replace(',', '.'), altura: +altura || undefined,
+      nacimiento: anio > 1900 && anio <= new Date().getFullYear() ? anio : undefined, listo: true,
+    })
     await db.pesos.put({ fecha: fechaDe(Date.now()), kg: +peso.replace(',', '.') })
-    if (rutina === 'sh') await importarSH()
   }
   const opcion = (on: boolean, txt: string, f: () => void) => (
     <button onClick={f} style={{ flex: 1, minHeight: 54, borderRadius: 16, fontWeight: 700, fontSize: 17, background: on ? T.texto : T.tarjeta, color: on ? T.fondo : T.texto }}>{txt}</button>
@@ -162,21 +166,73 @@ export function PantallaBienvenida() {
       <div className="scroll" style={{ padding: '40px 20px 20px' }}>
         <h1 className="tit" style={{ fontSize: 40, lineHeight: '44px', margin: 0, fontWeight: 800 }}>{NOMBRE_APP}</h1>
         <p className="flojo" style={{ fontSize: 17, marginTop: 6 }}>Comida, entreno y rangos. Todo se guarda en tu móvil.</p>
-        <h3 style={{ fontSize: 17, margin: '26px 0 8px' }}>Eres…</h3>
+        <h3 style={{ fontSize: 17, margin: '26px 0 8px' }}>¿Cómo te llamas?</h3>
+        <input className="entrada" placeholder="Tu nombre" value={nombre} maxLength={30} onChange={(e) => setNombre(e.target.value)} style={{ width: '100%' }} />
+        <h3 style={{ fontSize: 17, margin: '20px 0 8px' }}>Eres…</h3>
         <div style={{ display: 'flex', gap: 8 }}>{opcion(sexo === 'hombre', 'Hombre', () => setSexo('hombre'))}{opcion(sexo === 'mujer', 'Mujer', () => setSexo('mujer'))}</div>
         {sexo === 'mujer' && <p style={{ fontSize: 14, color: '#FFD45C', margin: '8px 2px' }}>Todavía no hay tabla de rangos para mujeres. Verás tus kilos y récords; los rangos llegarán cuando la haya.</p>}
-        <h3 style={{ fontSize: 17, margin: '20px 0 8px' }}>Tu peso y altura</h3>
+        <h3 style={{ fontSize: 17, margin: '20px 0 8px' }}>Tu cuerpo</h3>
         <div style={{ display: 'flex', gap: 8 }}>
-          <input className="entrada" inputMode="decimal" placeholder="Peso, kg" value={peso} onChange={(e) => setPeso(e.target.value)} />
-          <input className="entrada" inputMode="numeric" placeholder="Altura, cm" value={altura} onChange={(e) => setAltura(e.target.value)} />
+          <input className="entrada" inputMode="decimal" placeholder="Peso, kg" value={peso} onChange={(e) => setPeso(e.target.value)} style={{ minWidth: 0 }} />
+          <input className="entrada" inputMode="numeric" placeholder="Altura, cm" value={altura} onChange={(e) => setAltura(e.target.value)} style={{ minWidth: 0 }} />
+          <input className="entrada" inputMode="numeric" placeholder="Año nac." value={nacimiento} maxLength={4} onChange={(e) => setNacimiento(e.target.value.replace(/\D/g, ''))} style={{ minWidth: 0 }} />
         </div>
-        <p className="flojo" style={{ fontSize: 14, margin: '6px 2px' }}>El peso se usa para calcular tus rangos.</p>
-        <h3 style={{ fontSize: 17, margin: '20px 0 8px' }}>Para empezar</h3>
-        <div style={{ display: 'flex', gap: 8 }}>{opcion(rutina === 'vacia', 'Sin rutina', () => setRutina('vacia'))}{opcion(rutina === 'sh', 'Rutina SH', () => setRutina('sh'))}</div>
+        <p className="flojo" style={{ fontSize: 14, margin: '6px 2px' }}>El peso se usa para calcular tus rangos. Tus rutinas las creas luego en Entreno.</p>
       </div>
       <div style={{ padding: '10px 12px calc(14px + env(safe-area-inset-bottom))' }}>
         <button className="boton violeta" style={{ width: '100%', opacity: listo ? 1 : 0.5 }} disabled={!listo} onClick={empezar}>Empezar</button>
       </div>
+    </div>
+  )
+}
+
+// ---------- Reparto de macros por porcentaje ----------
+type Pct = { prot: number; carb: number; grasa: number }
+/** Porcentaje de las kcal que viene de cada macro, redondeado a 5 */
+function porcentajes(a: Ajustes): Pct {
+  const k = a.objetivoKcal || 1
+  const r5 = (v: number) => Math.round(v / 5) * 5
+  const prot = r5((a.objetivoProt * 4 * 100) / k), grasa = r5((a.objetivoGrasa * 9 * 100) / k)
+  return { prot, grasa, carb: Math.max(0, 100 - prot - grasa) }
+}
+const gramosDe = (k: number, p: Pct) => ({
+  objetivoProt: Math.round((k * p.prot) / 100 / 4), objetivoCarb: Math.round((k * p.carb) / 100 / 4), objetivoGrasa: Math.round((k * p.grasa) / 100 / 9),
+})
+
+function Macros({ a }: { a: Ajustes }) {
+  const [p, setP] = useState<Pct>(() => porcentajes(a))
+  const total = p.prot + p.carb + p.grasa
+  const g = gramosDe(a.objetivoKcal, p)
+  const cambiado = JSON.stringify(p) !== JSON.stringify(porcentajes(a))
+  const filas: [keyof Pct, string, string, number][] = [
+    ['prot', 'Proteína', '#BE97FF', g.objetivoProt], ['carb', 'Hidratos', '#3D8BFF', g.objetivoCarb], ['grasa', 'Grasa', '#FFB547', g.objetivoGrasa],
+  ]
+  return (
+    <div className="fila-sep" style={{ padding: '12px 0' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+        <span style={{ fontSize: 17 }}>Reparto de macros</span>
+        <b style={{ fontSize: 15, color: total === 100 ? '#7CF2A6' : '#FF5C7A' }}>Total {total} %</b>
+      </div>
+      <div style={{ display: 'flex', height: 10, borderRadius: 5, overflow: 'hidden', margin: '10px 0', background: T.tarjeta2 }}>
+        {filas.map(([k, , c]) => <div key={k} style={{ width: `${Math.min(100, p[k])}%`, background: c }} />)}
+      </div>
+      {filas.map(([k, n, c, gr]) => (
+        <div key={k} style={{ display: 'flex', alignItems: 'center', gap: 10, minHeight: 50 }}>
+          <span style={{ width: 10, height: 10, borderRadius: 5, background: c, flex: 'none' }} />
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 16 }}>{n}</div>
+            <div className="flojo" style={{ fontSize: 13 }}>{gr} g</div>
+          </div>
+          <button className="boton" aria-label={`Menos ${n}`} style={{ minHeight: 40, width: 44, padding: 0, background: T.tarjeta2, fontSize: 20 }} onClick={() => setP({ ...p, [k]: Math.max(0, p[k] - 5) })}>−</button>
+          <b className="tit" style={{ width: 54, textAlign: 'center', fontSize: 20 }}>{p[k]} %</b>
+          <button className="boton" aria-label={`Más ${n}`} style={{ minHeight: 40, width: 44, padding: 0, background: T.tarjeta2, fontSize: 20 }} onClick={() => setP({ ...p, [k]: Math.min(100, p[k] + 5) })}>+</button>
+        </div>
+      ))}
+      {total !== 100 && <p style={{ fontSize: 14, color: '#FF5C7A', margin: '6px 0 0' }}>Tiene que sumar 100 %. {total > 100 ? `Te sobran ${total - 100} %.` : `Te faltan ${100 - total} %.`}</p>}
+      {cambiado && (
+        <button className="boton violeta" style={{ width: '100%', marginTop: 10, opacity: total === 100 ? 1 : 0.5 }} disabled={total !== 100}
+          onClick={() => guardarAjustes(gramosDe(a.objetivoKcal, p))}>Guardar reparto</button>
+      )}
     </div>
   )
 }
@@ -215,10 +271,11 @@ export function PantallaAjustes() {
       <div className="scroll" style={{ padding: '12px 12px' }}>
         <div className="tarjeta" style={{ padding: '2px 16px' }}>
           {fila('Peso corporal, kg', caja(a.pesoCorporal, (v) => { if (v > 30) { void guardarAjustes({ pesoCorporal: v }); void db.pesos.put({ fecha: fechaDe(Date.now()), kg: v }) } }))}
-          {fila('Objetivo de kcal', caja(a.objetivoKcal, (v) => guardarAjustes({ objetivoKcal: v || 2000 })))}
-          {fila('Proteína, g', caja(a.objetivoProt, (v) => guardarAjustes({ objetivoProt: v || 150 })))}
-          {fila('Hidratos, g', caja(a.objetivoCarb, (v) => guardarAjustes({ objetivoCarb: v || 250 })))}
-          {fila('Grasa, g', caja(a.objetivoGrasa, (v) => guardarAjustes({ objetivoGrasa: v || 70 })))}
+          {fila('Objetivo de kcal', caja(a.objetivoKcal, (v) => {
+            const k = v || 2000, p = porcentajes(a)
+            return guardarAjustes({ objetivoKcal: k, ...gramosDe(k, p) })
+          }))}
+          <Macros key={`${a.objetivoKcal}-${a.objetivoProt}-${a.objetivoCarb}-${a.objetivoGrasa}`} a={a} />
           {fila('Objetivo de pasos', caja(a.objetivoPasos, (v) => guardarAjustes({ objetivoPasos: v || 8000 })))}
           {fila('Sumar kcal quemadas', <Interruptor on={a.sumarQuemadas} onChange={(v) => guardarAjustes({ sumarQuemadas: v })} />)}
           {fila('Sonido del descanso', <Interruptor on={a.sonido} onChange={(v) => guardarAjustes({ sonido: v })} />)}

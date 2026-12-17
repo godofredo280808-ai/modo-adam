@@ -741,6 +741,223 @@
    "rango": "repes_y_lastre",
    "dibujo": "dibujos/ejercicios/fondosab.svg",
    "medida": "repes"
+  },
+  {
+   "id": "supinas",
+   "nombre": "Dominadas supinas",
+   "grupo": "Espalda",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "lat",
+    "bic"
+   ],
+   "ayuda": [
+    "tra",
+    "delP"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/supinas.svg",
+   "medida": "repes"
+  },
+  {
+   "id": "remoinv",
+   "nombre": "Remo invertido",
+   "grupo": "Espalda",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "lat",
+    "tra"
+   ],
+   "ayuda": [
+    "bic",
+    "delP"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/remoinv.svg",
+   "medida": "repes"
+  },
+  {
+   "id": "diamante",
+   "nombre": "Flexiones diamante",
+   "grupo": "Tríceps",
+   "material": [
+    "sin material"
+   ],
+   "principal": [
+    "tri",
+    "pecB"
+   ],
+   "ayuda": [
+    "delA",
+    "abd"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/diamante.svg",
+   "medida": "repes"
+  },
+  {
+   "id": "flexrodillas",
+   "nombre": "Flexiones con rodillas",
+   "grupo": "Pecho",
+   "material": [
+    "sin material"
+   ],
+   "principal": [
+    "pecB",
+    "pecA"
+   ],
+   "ayuda": [
+    "tri",
+    "delA"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/flexrodillas.svg",
+   "medida": "repes"
+  },
+  {
+   "id": "pica",
+   "nombre": "Flexiones en pica",
+   "grupo": "Hombro",
+   "material": [
+    "sin material"
+   ],
+   "principal": [
+    "delA",
+    "delL"
+   ],
+   "ayuda": [
+    "tri"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/pica.svg",
+   "medida": "repes"
+  },
+  {
+   "id": "fondosbanco",
+   "nombre": "Fondos en banco",
+   "grupo": "Tríceps",
+   "material": [
+    "poco material"
+   ],
+   "principal": [
+    "tri"
+   ],
+   "ayuda": [
+    "pecB",
+    "delA"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/fondosbanco.svg",
+   "medida": "repes"
+  },
+  {
+   "id": "sentaire",
+   "nombre": "Sentadilla sin peso",
+   "grupo": "Cuádriceps y glúteo",
+   "material": [
+    "sin material"
+   ],
+   "principal": [
+    "qua",
+    "glu"
+   ],
+   "ayuda": [
+    "ham"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/sentaire.svg",
+   "medida": "repes"
+  },
+  {
+   "id": "pared",
+   "nombre": "Sentadilla en pared",
+   "grupo": "Cuádriceps",
+   "material": [
+    "sin material"
+   ],
+   "principal": [
+    "qua"
+   ],
+   "ayuda": [
+    "glu"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/pared.svg",
+   "medida": "tiempo"
+  },
+  {
+   "id": "puente",
+   "nombre": "Puente de glúteo",
+   "grupo": "Glúteo",
+   "material": [
+    "sin material"
+   ],
+   "principal": [
+    "glu"
+   ],
+   "ayuda": [
+    "ham"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/puente.svg",
+   "medida": "repes"
+  },
+  {
+   "id": "escaladores",
+   "nombre": "Escaladores",
+   "grupo": "Abdomen",
+   "material": [
+    "sin material"
+   ],
+   "principal": [
+    "abd"
+   ],
+   "ayuda": [
+    "qua",
+    "delA"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/escaladores.svg",
+   "medida": "tiempo"
+  },
+  {
+   "id": "elevpiernas",
+   "nombre": "Elevación de piernas tumbado",
+   "grupo": "Abdomen",
+   "material": [
+    "sin material"
+   ],
+   "principal": [
+    "abd"
+   ],
+   "ayuda": [
+    "qua"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/elevpiernas.svg",
+   "medida": "repes"
+  },
+  {
+   "id": "superman",
+   "nombre": "Superman",
+   "grupo": "Espalda",
+   "material": [
+    "sin material"
+   ],
+   "principal": [
+    "lum",
+    "glu"
+   ],
+   "ayuda": [
+    "delP"
+   ],
+   "rango": "sin_tabla",
+   "dibujo": "dibujos/ejercicios/superman.svg",
+   "medida": "repes"
   }
  ]
 }

@@ -40,5 +40,17 @@
   "piernascolg": ["Cuélgate de la barra con los brazos estirados.", "Sube las piernas rectas hasta la altura de la cadera o más.", "Baja despacio sin balancearte."],
   "cinta": ["Pon la inclinación y una velocidad de caminar rápido.", "Camina sin agarrarte a la cinta.", "Mantén un ritmo con el que puedas hablar con esfuerzo."],
   "tricuerda": ["De pie frente a la polea alta, agarra la cuerda con los codos pegados.", "Empuja hacia abajo y abre la cuerda al final.", "Sube despacio sin despegar los codos."],
-  "fondosab": ["Agárrate a las paralelas con el cuerpo recto.", "Baja hasta que los codos lleguen a 90 grados.", "Sube empujando hasta estirar los brazos."]
+  "fondosab": ["Agárrate a las paralelas con el cuerpo recto.", "Baja hasta que los codos lleguen a 90 grados.", "Sube empujando hasta estirar los brazos."],
+  "supinas": ["Agarra la barra con las palmas hacia ti, a la anchura de los hombros.", "Sube hasta pasar la barbilla por encima de la barra.", "Baja despacio hasta estirar los brazos."],
+  "remoinv": ["Túmbate bajo una barra baja o una mesa firme y agárrala.", "Con el cuerpo recto y los talones en el suelo, lleva el pecho a la barra.", "Baja despacio sin dejar caer la cadera."],
+  "diamante": ["Junta las manos bajo el pecho formando un rombo con pulgares e índices.", "Baja con los codos pegados al cuerpo.", "Empuja hasta estirar los brazos con el cuerpo recto."],
+  "flexrodillas": ["Apoya rodillas y manos, con las manos algo más abiertas que los hombros.", "Baja el pecho en línea recta desde las rodillas hasta la cabeza.", "Empuja hasta estirar los brazos."],
+  "pica": ["Ponte en V invertida: cadera arriba, manos y pies en el suelo.", "Dobla los brazos y baja la cabeza hacia el suelo, entre las manos.", "Empuja hasta volver arriba."],
+  "fondosbanco": ["Apoya las manos en un banco o silla, detrás de ti, con los pies delante.", "Baja doblando los codos hacia atrás, sin abrirlos.", "Empuja hasta estirar los brazos."],
+  "sentaire": ["Pies a la anchura de los hombros y brazos al frente.", "Baja la cadera atrás y abajo, con el pecho alto.", "Sube empujando el suelo con todo el pie."],
+  "pared": ["Apoya la espalda en una pared.", "Baja hasta que los muslos queden paralelos al suelo, rodillas sobre los tobillos.", "Aguanta el tiempo marcado sin apoyar las manos en las piernas."],
+  "puente": ["Túmbate boca arriba con las rodillas dobladas y los pies en el suelo.", "Sube la cadera apretando el glúteo hasta formar una línea recta.", "Baja despacio sin llegar a apoyar del todo."],
+  "escaladores": ["Ponte en plancha alta con las manos bajo los hombros.", "Lleva una rodilla al pecho y vuelve, alternando piernas.", "Mantén la cadera baja y el ritmo constante."],
+  "elevpiernas": ["Túmbate boca arriba con las manos junto a la cadera.", "Sube las piernas rectas hasta la vertical.", "Bájalas despacio sin que la zona lumbar se despegue del suelo."],
+  "superman": ["Túmbate boca abajo con los brazos estirados al frente.", "Levanta a la vez brazos, pecho y piernas.", "Aguanta un segundo arriba y baja despacio."]
 }

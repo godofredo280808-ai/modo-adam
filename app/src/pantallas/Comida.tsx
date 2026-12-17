@@ -176,25 +176,45 @@ export function PantallaBuscarComida({ momento, receta, filtro: f0 }: { momento:
 }
 
 // ---------- Ficha de comida (A4) ----------
+/** Formas de medir un alimento: sus raciones, "1 loncha" si la ración es "3 lonchas", 100 g y gramos */
+function unidadesDe(a: Alimento) {
+  const l: { nombre: string; g: number }[] = []
+  for (const r of a.raciones) {
+    l.push(r)
+    const m = r.nombre.match(/^(\d+)\s+(.+)$/)
+    if (m && +m[1] > 1) {
+      const w = m[2].split(' ')
+      w[0] = /[dlnr]es$/.test(w[0]) ? w[0].slice(0, -2) : w[0].replace(/s$/, '')
+      l.push({ nombre: `1 ${w.join(' ')}`, g: Math.round((r.g / +m[1]) * 10) / 10 })
+    }
+  }
+  if (!l.some((x) => x.g === 100)) l.push({ nombre: '100 g', g: 100 })
+  l.push({ nombre: 'Gramos', g: 1 })
+  return l
+}
+
 export function PantallaFichaComida({ alimento: a, momento: m0 }: { alimento: Alimento; momento: Momento }) {
   const ajustes = useAjustes()
   const { atras } = useNav()
   const hoy = fechaDe(Date.now())
   const comido = useLiveQuery(async () => sumar(await db.registros.where('fecha').equals(hoy).toArray()).kcal, [hoy], 0)
   const fav = useLiveQuery(async () => !!(await db.alimentos.get(a.id))?.fav, [a.id], false)
-  const r = racion(a)
-  const esPlato = a.raciones.length > 0 && r.g !== 100
-  const opciones = !esPlato ? [] : /^unidad/i.test(r.nombre)
-    ? [{ n: 'Media', k: 0.5 }, { n: 'Una', k: 1 }, { n: 'Una y media', k: 1.5 }]
-    : (() => {
-      const cosa = r.nombre.replace(/^1 /, '')
-      const fem = /a$/.test(cosa)
-      return [{ n: fem ? 'Media' : 'Medio', k: 0.5 }, { n: `${fem ? 'Una' : 'Un'} ${cosa}`, k: 1 }, { n: `${cosa[0].toUpperCase()}${cosa.slice(1)} y ${fem ? 'media' : 'medio'}`, k: 1.5 }]
-    })()
-  const [k, setK] = useState<number | 'g'>(esPlato ? 1 : 'g')
-  const [g, setG] = useState(r.g)
+  const unidades = unidadesDe(a)
+  const [u, setU] = useState(0)
+  const unidad = unidades[u]
+  const [n, setN] = useState(1)
+  const [texto, setTexto] = useState('1')
   const [momento, setMomento] = useState(m0)
-  const gramos = k === 'g' ? g : Math.round(r.g * k)
+  const gramos = Math.round(unidad.g * n)
+  const paso = unidad.g === 1 ? 10 : unidad.g === 100 ? 0.25 : 0.5
+  const poner = (v: number) => { const x = Math.max(0, Math.round(v * 100) / 100); setN(x); setTexto(String(x).replace('.', ',')) }
+  const cambiarUnidad = (i: number) => {
+    const g = gramos || unidades[i].g
+    setU(i)
+    // Mantén la misma cantidad comida al cambiar de unidad
+    const nuevo = unidades[i].g === 1 ? g : Math.round((g / unidades[i].g) * 4) / 4 || 1
+    poner(nuevo)
+  }
   const ap = aporte(a, gramos)
   const quedarian = ajustes.objetivoKcal - comido - ap.kcal
   const caja = (nombre: string, v: number, color: string) => (
@@ -224,20 +244,33 @@ export function PantallaFichaComida({ alimento: a, momento: m0 }: { alimento: Al
           {caja('Proteína', ap.prot, '#BE97FF')}{caja('Hidratos', ap.carb, '#3D8BFF')}{caja('Grasa', ap.grasa, '#8A89A6')}
         </div>
         <h3 style={{ margin: '16px 8px 8px', fontSize: 17 }}>¿Cuánto has comido?</h3>
-        {opciones.length > 0 && (
-          <div className="tarjeta" style={{ display: 'flex', gap: 4, padding: 5, borderRadius: 18 }}>
-            {opciones.map((o) => <button key={o.n} style={seg(k === o.k)} onClick={() => setK(o.k)}>{o.n}</button>)}
-            <button style={seg(k === 'g')} onClick={() => { setG(gramos); setK('g') }}>Gramos</button>
+        <div className="tarjeta" style={{ padding: '4px 14px' }}>
+          <div className="fila-sep" style={{ display: 'flex', alignItems: 'center', gap: 10, minHeight: 58 }}>
+            <span style={{ flex: 1, fontSize: 17 }}>Tamaño de ración</span>
+            <select className="entrada" value={u} onChange={(e) => cambiarUnidad(+e.target.value)} style={{ width: 'auto', maxWidth: 190, minHeight: 44, fontWeight: 700 }}>
+              {unidades.map((x, i) => <option key={i} value={i}>{x.nombre}{x.g !== 1 && x.g !== 100 ? ` (${x.g} g)` : ''}</option>)}
+            </select>
+          </div>
+          <div className="fila-sep" style={{ display: 'flex', alignItems: 'center', gap: 8, minHeight: 64 }}>
+            <span style={{ flex: 1, fontSize: 17 }}>{unidad.g === 1 ? 'Gramos' : 'Número de raciones'}</span>
+            <button className="boton-cuadro" aria-label="Menos" style={{ background: T.tarjeta2, fontSize: 22 }} onClick={() => poner(Math.max(paso, n - paso))}>−</button>
+            <input className="tit" inputMode="decimal" value={texto} aria-label="Cantidad"
+              onChange={(e) => { const t = e.target.value.replace(/[^0-9.,]/g, ''); setTexto(t); setN(+t.replace(',', '.') || 0) }}
+              onBlur={() => poner(n)}
+              style={{ width: 70, background: 'none', border: 0, textAlign: 'center', fontSize: 24, fontWeight: 700 }} />
+            <button className="boton-cuadro" aria-label="Más" style={{ background: T.tarjeta2, fontSize: 22 }} onClick={() => poner(n + paso)}>+</button>
+          </div>
+        </div>
+        {unidad.g !== 1 && (
+          <div style={{ display: 'flex', gap: 6, marginTop: 8, flexWrap: 'wrap' }}>
+            {[0.5, 1, 1.5, 2, 3, 4].map((x) => (
+              <button key={x} onClick={() => poner(x)} style={{ minHeight: 40, padding: '0 14px', borderRadius: 13, fontSize: 15, fontWeight: 700, background: n === x ? T.texto : T.tarjeta, color: n === x ? T.fondo : T.texto }}>
+                ×{String(x).replace('.', ',')}
+              </button>
+            ))}
           </div>
         )}
-        <div className="tarjeta" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '10px 14px', marginTop: 8 }}>
-          <span style={{ flex: 1, fontSize: 17 }}>{k === 'g' ? 'Gramos' : r.nombre.startsWith('Unidad') ? r.nombre : 'Peso aprox.'}</span>
-          <button className="boton-cuadro" style={{ background: T.tarjeta2, fontSize: 22 }} onClick={() => { setK('g'); setG(Math.max(5, gramos - 10)) }}>−</button>
-          <input className="tit" inputMode="numeric" value={`${gramos}`} onChange={(e) => { setK('g'); setG(+e.target.value.replace(/\D/g, '') || 0) }}
-            style={{ width: 80, background: 'none', border: 0, textAlign: 'center', fontSize: 24, fontWeight: 700 }} />
-          <span className="tit" style={{ fontSize: 20, marginLeft: -10 }}>g</span>
-          <button className="boton-cuadro" style={{ background: T.tarjeta2, fontSize: 22 }} onClick={() => { setK('g'); setG(gramos + 10) }}>+</button>
-        </div>
+        <p className="flojo" style={{ margin: '8px 8px 0', fontSize: 15 }}>Son {fmtNum(gramos)} g en total.</p>
         <h3 style={{ margin: '16px 8px 8px', fontSize: 17 }}>¿Cuándo?</h3>
         <div className="tarjeta" style={{ display: 'flex', gap: 4, padding: 5, borderRadius: 18 }}>
           {MOMENTOS.map((x) => <button key={x.id} style={seg(momento === x.id)} onClick={() => setMomento(x.id)}>{x.nombre}</button>)}
