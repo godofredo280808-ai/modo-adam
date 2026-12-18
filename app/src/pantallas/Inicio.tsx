@@ -4,6 +4,7 @@ import { NOMBRE_APP } from '../config'
 import { db, type Ajustes, exportarCopia, guardarAjustes, importarCopia, pedirPersistencia } from '../db'
 import { fechaDe, racha, rangoGeneral, rangosMusculos } from '../logica/progreso'
 import { borrarCuenta, yo } from '../social/social'
+import { guardarMedidas } from '../logica/medidas'
 import { momentoAhora, sumar } from '../logica/comida'
 import { entrenoHoy, NOMBRES_DIA, diaSemana } from '../logica/semana'
 import { useNav } from '../nav'
@@ -334,8 +335,9 @@ export function PantallaAjustes() {
       <span style={{ fontSize: 17 }}>{titulo}</span>{control}
     </div>
   )
-  const caja = (valor: number, f: (v: number) => void) => (
-    <input className="entrada" inputMode="decimal" defaultValue={valor} onBlur={(e) => f(num(e.target.value))} style={{ width: 110, textAlign: 'right' }} />
+  const conUnidad = (c: ReactNode, u: string) => <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>{c}<span className="flojo" style={{ width: 22 }}>{u}</span></span>
+  const caja = (valor: number | string, f: (v: number) => void) => (
+    <input key={String(valor)} className="entrada" inputMode="decimal" defaultValue={valor} onBlur={(e) => f(num(e.target.value))} style={{ width: 90, textAlign: "right" }} />
   )
   const exportar = async () => {
     const b = await exportarCopia(conFotos)
@@ -356,7 +358,8 @@ export function PantallaAjustes() {
       <div className="scroll" style={{ padding: '12px 12px' }}>
         <CabeceraPerfil />
         <div className="tarjeta" style={{ padding: '2px 16px' }}>
-          {fila('Peso corporal, kg', caja(a.pesoCorporal, (v) => { if (v > 30) { void guardarAjustes({ pesoCorporal: v }); void db.pesos.put({ fecha: fechaDe(Date.now()), kg: v }) } }))}
+          {fila('Peso', conUnidad(caja(a.pesoCorporal, (v) => { if (v > 30 && v < 300) void guardarMedidas({ pe: v }) }), 'kg'))}
+          {fila('Altura', conUnidad(caja(a.altura ?? '', (v) => { if (v > 100 && v < 250) void guardarMedidas({ al: v }) }), 'cm'))}
           {fila('Objetivo de kcal', caja(a.objetivoKcal, (v) => {
             const k = v || 2000, p = porcentajes(a)
             return guardarAjustes({ objetivoKcal: k, ...gramosDe(k, p) })

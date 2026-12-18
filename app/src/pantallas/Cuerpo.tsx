@@ -11,6 +11,7 @@ import { IcCandado, IcFlecha, IcFoto } from '../ui/Iconos'
 import { reducirFoto } from './Entreno'
 
 const useMedidas = () => useLiveQuery(() => db.medidas.toArray(), [], [] as MedidasDia[])
+const textoImc = (v: number) => (v < 18.5 ? 'bajo' : v < 25 ? 'normal' : v < 30 ? 'alto (con mucho músculo es normal)' : 'muy alto')
 const fechaLarga = (f: string) => new Date(`${f}T12:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' })
 const fechaCorta = (f: string) => new Date(`${f}T12:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }).replace('.', '')
 const signo = (v?: number) => (v === undefined ? '' : v === 0 ? 'igual' : `${v > 0 ? '+' : '−'}${fmtMedida(Math.abs(v))}`)
@@ -42,31 +43,36 @@ export function PantallaCuerpo() {
       </button>
     )
   }
-  const ci = serie(lista, 'ci').filter((x) => Date.parse(x.fecha) > Date.now() - 56 * 864e5)
-  const dif = ci.length > 1 ? Math.round((ci[ci.length - 1].v - ci[0].v) * 10) / 10 : undefined
+  const a = useAjustes()
+  const imc = u.pe && u.al ? Math.round((u.pe / (u.al / 100) ** 2) * 10) / 10 : undefined
+  // Grasa aproximada con la fórmula de masa grasa relativa: solo necesita altura y cintura
+  const grasa = (ci: number) => (u.al ? Math.round(64 + (a.sexo === 'mujer' ? 12 : 0) - (20 * u.al) / ci) : undefined)
+  const grasaHoy = u.ci ? grasa(u.ci) : undefined
+  const grasas = serie(lista, 'ci').filter((x) => Date.parse(x.fecha) > Date.now() - 183 * 864e5).map((x) => grasa(x.v)!).filter((x) => x !== undefined)
   return (
     <div className="pantalla">
       <Titulo derecha={<button className="boton-cuadro" aria-label="Fotos de progreso" onClick={() => ir({ p: 'fotos' })}><IcFoto /></button>}>Cuerpo</Titulo>
       <div className="scroll" style={{ padding: '0 12px 12px' }}>
         <div style={{ position: 'relative', height: 372, overflow: 'hidden' }}>
           <CuerpoMedidas medidas={u} alto={372} guias />
-          {etiqueta('br', 120, 'izq')}{etiqueta('ca', 183, 'izq')}{etiqueta('ge', 288, 'izq')}
+          {etiqueta('ho', 62, 'izq')}{etiqueta('br', 120, 'izq')}{etiqueta('ca', 183, 'izq')}{etiqueta('ge', 288, 'izq')}
           {etiqueta('pc', 92, 'der')}{etiqueta('ci', 151, 'der')}{etiqueta('mu', 226, 'der')}
         </div>
         <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
-          {(['al', 'pe', 'ho'] as Clave[]).map((k) => (
-            <button key={k} onClick={() => ir({ p: 'medida', k })} className="tarjeta" style={{ flex: 1, padding: '10px 14px', borderRadius: 18, textAlign: 'left' }}>
-              <div className="flojo" style={{ fontSize: 14 }}>{infoMedida(k).nombre}</div>
-              <div className="tit" style={{ fontSize: 22, fontWeight: 700 }}>{fmtMedida(u[k])}</div>
+          {([['al', 'Altura', fmtMedida(u.al), 'cm'], ['pe', 'Peso', fmtMedida(u.pe), 'kg'], ['pe', 'IMC', imc === undefined ? '—' : fmtMedida(imc), '']] as const).map(([k, n, v, un]) => (
+            <button key={n} onClick={() => ir({ p: 'medida', k })} className="tarjeta" style={{ flex: 1, padding: '10px 14px', borderRadius: 18, textAlign: 'left' }}>
+              <div className="flojo" style={{ fontSize: 14 }}>{n}</div>
+              <div><span className="tit" style={{ fontSize: 22, fontWeight: 700 }}>{v}</span>{v !== '—' && un && <span className="flojo" style={{ fontSize: 14, marginLeft: 4 }}>{un}</span>}</div>
             </button>
           ))}
         </div>
-        <button onClick={() => ir({ p: 'medida', k: 'ci' })} className="tarjeta" style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '12px 16px', marginTop: 8, textAlign: 'left' }}>
+        <button onClick={() => ir({ p: u.ci ? 'medida' : 'apuntarMedidas', k: 'ci' })} className="tarjeta" style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '12px 16px', marginTop: 8, textAlign: 'left' }}>
           <div style={{ flex: 'none' }}>
-            <div className="flojo" style={{ fontSize: 14 }}>Cintura, 8 semanas</div>
-            <div className="tit" style={{ fontSize: 24, fontWeight: 800 }}>{dif === undefined ? 'Sin datos' : `${dif > 0 ? '+' : dif < 0 ? '−' : ''}${fmtMedida(Math.abs(dif))} cm`}</div>
+            <div className="flojo" style={{ fontSize: 14 }}>Grasa aproximada</div>
+            <div className="tit" style={{ fontSize: 24, fontWeight: 800 }}>{grasaHoy === undefined ? 'Apunta tu cintura' : `${grasaHoy} %`}</div>
+            {imc !== undefined && <div className="flojo" style={{ fontSize: 13 }}>IMC: {textoImc(imc)}</div>}
           </div>
-          <div style={{ flex: 1 }}><Linea puntos={ci.map((x) => x.v)} alto={44} /></div>
+          <div style={{ flex: 1 }}><Linea puntos={grasas} alto={44} /></div>
           <span style={{ color: T.gris }}><IcFlecha /></span>
         </button>
         <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
@@ -101,16 +107,16 @@ export function PantallaApuntarMedidas({ k: k0 }: { k?: string }) {
   const [sel, setSel] = useState<Clave>((k0 as Clave) ?? 'ci')
   const [vals, setVals] = useState<Partial<Record<Clave, string>>>({})
   const info = infoMedida(sel)
-  const orden: Clave[] = ['ci', 'pe', 'pc', 'ho', 'br', 'ca', 'mu', 'ge']
+  const orden: Clave[] = ['pe', 'ci', 'pc', 'ho', 'br', 'ca', 'mu', 'ge', 'al']
   const guardar = async () => {
     const n = Object.fromEntries(Object.entries(vals).map(([k, v]) => [k, parseFloat((v ?? '').replace(',', '.'))]).filter(([, v]) => Number.isFinite(v)))
     await guardarMedidas(n)
     atras()
   }
   // Trozo del cuerpo que se enseña para cada medida (centrado en su cinta)
-  const centro: Partial<Record<Clave, [number, number]>> = { pc: [100, 92], ho: [100, 75], ci: [100, 151], ca: [100, 183], br: [62, 120], mu: [80, 226], ge: [80, 288] }
+  const centro: Partial<Record<Clave, [number, number]>> = { al: [100, 170], pc: [100, 92], ho: [100, 75], ci: [100, 151], ca: [100, 183], br: [62, 120], mu: [80, 226], ge: [80, 288] }
   const c = centro[sel]
-  const recorte = c ? `${c[0] - 58} ${c[1] - 80} 116 160` : '-5 -8 210 362'
+  const recorte = sel === 'al' || sel === 'pe' ? undefined : c ? `${c[0] - 58} ${c[1] - 80} 116 160` : undefined
   return (
     <div className="pantalla">
       <Cabecera titulo="Apuntar medidas" />
@@ -152,7 +158,7 @@ const PERIODOS = [{ n: '1 mes', d: 31 }, { n: '2 meses', d: 62 }, { n: '6 meses'
 
 export function PantallaMedida({ k }: { k: Clave }) {
   const { ir } = useNav()
-  const { lista } = useActuales()
+  const { lista, u } = useActuales()
   const [p, setP] = useState(1)
   const info = infoMedida(k)
   const todo = serie(lista, k)
@@ -168,7 +174,7 @@ export function PantallaMedida({ k }: { k: Clave }) {
       <Cabecera titulo={info.nombre} />
       <div className="scroll" style={{ padding: '0 12px 12px' }}>
         <div style={{ margin: '12px 8px 0' }}>
-          <span className="tit" style={{ fontSize: 80, lineHeight: '84px', fontWeight: 800 }}>{fmtMedida(ultimo?.v)}</span>
+          <span className="tit" style={{ fontSize: 80, lineHeight: '84px', fontWeight: 800 }}>{fmtMedida(ultimo?.v ?? u[k])}</span>
           <span className="flojo" style={{ fontSize: 20, marginLeft: 10 }}>{info.unidad}</span>
         </div>
         <div style={{ margin: '4px 8px 12px', fontSize: 17 }}>
