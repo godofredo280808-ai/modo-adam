@@ -59,7 +59,13 @@ export async function anotar(a: Alimento, g: number, momento: Momento, fecha = f
   await db.registros.add({ fecha, momento, alimentoId: a.id, nombre: a.nombre, g, hora: Date.now(), ...aporte(a, g) })
   // Se guarda en el móvil para "Recientes" y para que funcione sin conexión
   const viejo = await db.alimentos.get(a.id)
-  await db.alimentos.put({ ...a, ...viejo, usado: (viejo?.usado ?? 0) + 1 })
+  await db.alimentos.put({ ...a, ...viejo, usado: (viejo?.usado ?? 0) + 1, visto: Date.now() })
+}
+
+/** Apunta que lo has mirado, para que salga en «Recientes» */
+export async function marcarVisto(a: Alimento) {
+  const viejo = await db.alimentos.get(a.id)
+  await db.alimentos.put({ ...a, ...viejo, visto: Date.now() })
 }
 
 export async function copiarAyer(momento?: Momento) {

@@ -117,6 +117,8 @@ export interface AlimentoGuardado {
   porciones?: number
   fav?: boolean
   usado?: number
+  /** Última vez que lo abriste o lo apuntaste, para «Recientes» */
+  visto?: number
 }
 
 /** Medidas de un día (cm, peso en kg). Solo se guardan las que apuntas. */

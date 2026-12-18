@@ -4,6 +4,7 @@ import { create } from 'zustand'
 import { db, uid, type Momento } from '../db'
 import {
   anotar, aporte, buscar, buscarEnInternet, calcularReceta, copiarAyer, MOMENTOS, momentoAhora, aMomento, porCodigo, racion, sumar, type Alimento,
+  marcarVisto,
 } from '../logica/comida'
 import { fechaDe } from '../logica/progreso'
 import { useNav } from '../nav'
@@ -102,20 +103,29 @@ export function PantallaBuscarComida({ momento, receta, filtro: f0 }: { momento:
   const entrada = useRef<HTMLInputElement>(null)
   useEffect(() => { entrada.current?.focus() }, [])
 
+  // Lo último que abriste o apuntaste (para lo de antes de «visto», la hora del último registro)
+  const ultHora = useLiveQuery(async () => {
+    const m = new Map<string, number>()
+    for (const r of await db.registros.orderBy('id').reverse().limit(400).toArray()) if (!m.has(r.alimentoId)) m.set(r.alimentoId, r.hora)
+    return m
+  }, [], new Map<string, number>())
+  const cuando = (a: Alimento) => Math.max(a.visto ?? 0, ultHora.get(a.id) ?? 0)
+  const recientes = guardados.filter((a) => cuando(a) > 0).sort((a, b) => cuando(b) - cuando(a))
   let lista: Alimento[]
-  if (filtro === 1) lista = guardados.filter((a) => a.usado).sort((a, b) => (b.usado ?? 0) - (a.usado ?? 0))
+  if (filtro === 1) lista = recientes
   else if (filtro === 2) lista = guardados.filter((a) => a.tipo === 'receta')
   else if (filtro === 3) lista = guardados.filter((a) => a.fav)
-  else lista = q ? buscar(q, guardados) : guardados.filter((a) => a.usado).sort((a, b) => (b.usado ?? 0) - (a.usado ?? 0)).slice(0, 20)
+  else lista = q ? buscar(q, guardados) : recientes.slice(0, 30)
   if (filtro > 0 && q) lista = buscar(q, lista)
   if (Array.isArray(fuera)) lista = [...lista, ...fuera.filter((x) => !lista.some((y) => y.id === x.id))]
 
   const elegir = (a: Alimento) => {
+    void marcarVisto(a)
     if (receta) { poner(a); atras(); return }
     ir({ p: 'fichaComida', alimento: a, momento })
   }
   const anadirRapido = async (a: Alimento) => {
-    if (receta) { poner(a); atras(); return }
+    if (receta) { void marcarVisto(a); poner(a); atras(); return }
     await anotar(a, racion(a).g, momento)
     atras()
   }
@@ -141,7 +151,7 @@ export function PantallaBuscarComida({ momento, receta, filtro: f0 }: { momento:
           ))}
         </div>
         <div className="flojo" style={{ margin: '12px 8px 4px', fontSize: 14 }}>
-          {q ? `${lista.length} resultados con «${q}»` : filtro === 0 ? 'Lo último que has comido' : ''}
+          {q ? `${lista.length} resultados con «${q}»` : filtro === 0 ? (lista.length ? 'Recientes' : 'Aquí saldrá lo último que busques o apuntes') : ''}
         </div>
         {lista.map((a) => {
           const r = racion(a)
