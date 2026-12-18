@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { NOMBRE_APP } from '../config'
 import { db, type Ajustes, exportarCopia, guardarAjustes, importarCopia, pedirPersistencia } from '../db'
 import { fechaDe, racha, rangoGeneral, rangosMusculos } from '../logica/progreso'
-import { yo } from '../social/social'
+import { borrarCuenta, yo } from '../social/social'
 import { momentoAhora, sumar } from '../logica/comida'
 import { entrenoHoy, NOMBRES_DIA, diaSemana } from '../logica/semana'
 import { useNav } from '../nav'
@@ -270,6 +270,58 @@ function CabeceraPerfil() {
   )
 }
 
+// ---------- Borrar todo y empezar de cero ----------
+function EmpezarDeCero() {
+  const [abierto, setAbierto] = useState(false)
+  const [social, setSocial] = useState(false)
+  const [tieneSocial, setTieneSocial] = useState(false)
+  const [texto, setTexto] = useState('')
+  const [borrando, setBorrando] = useState(false)
+  useEffect(() => { if (abierto) void yo().then((x) => setTieneSocial(!!x)) }, [abierto])
+  const listo = texto.trim().toUpperCase() === 'BORRAR' && !borrando
+  const borrar = async () => {
+    setBorrando(true)
+    try {
+      if (social && tieneSocial) {
+        await borrarCuenta()
+        localStorage.removeItem('silenciados')
+      }
+      await db.transaction('rw', db.tables, () => Promise.all(db.tables.map((t) => t.clear())))
+      localStorage.removeItem('social-sync')
+      location.reload()
+    } catch (e) {
+      alert(navigator.onLine ? (e as Error).message : 'Sin conexión: no se ha podido borrar la cuenta de Social. No se ha borrado nada.')
+      setBorrando(false)
+    }
+  }
+  return (
+    <>
+      <h3 style={{ margin: '24px 8px 8px', fontSize: 17 }}>Empezar de cero</h3>
+      <button className="boton" style={{ width: '100%', background: T.tarjeta, color: '#FF6B8B' }} onClick={() => { setTexto(''); setSocial(false); setAbierto(true) }}>Borrar todo mi progreso</button>
+      {abierto && (
+        <Hoja onCerrar={() => !borrando && setAbierto(false)}>
+          <div className="tit" style={{ fontSize: 22, fontWeight: 700, padding: '0 4px' }}>¿Borrar todo?</div>
+          <p style={{ fontSize: 15, lineHeight: 1.45, margin: '8px 4px' }}>
+            Se borran de este móvil tus entrenos, rutinas, rangos, comidas, recetas, pasos, medidas, fotos y ajustes. La app vuelve a estar como el primer día.
+          </p>
+          <p className="flojo" style={{ fontSize: 14, margin: '0 4px 10px' }}>No se puede deshacer. Si quieres guardarlo por si acaso, cierra esto y pulsa «Hacer copia» antes.</p>
+          {tieneSocial && (
+            <label className="tarjeta" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px 16px', background: T.tarjeta2 }}>
+              <span style={{ fontSize: 16 }}>Borrar también mi cuenta de Social<br /><span className="flojo" style={{ fontSize: 13 }}>Si no, sigues con tus amigos y tus posts</span></span>
+              <Interruptor on={social} onChange={setSocial} />
+            </label>
+          )}
+          <div className="flojo" style={{ fontSize: 14, margin: '12px 4px 6px' }}>Para confirmar, escribe BORRAR</div>
+          <input className="entrada" value={texto} autoCapitalize="characters" onChange={(e) => setTexto(e.target.value)} placeholder="BORRAR" />
+          <button className="boton" style={{ width: '100%', marginTop: 10, background: listo ? '#E0244F' : T.tarjeta2, opacity: listo ? 1 : 0.6 }} disabled={!listo} onClick={borrar}>
+            {borrando ? 'Borrando…' : 'Borrar todo y empezar de cero'}
+          </button>
+        </Hoja>
+      )}
+    </>
+  )
+}
+
 // ---------- Ajustes (A8, lo de esta parte) ----------
 export function PantallaAjustes() {
   const a = useAjustes()
@@ -327,6 +379,7 @@ export function PantallaAjustes() {
           <input ref={fichero} type="file" accept="application/json,.json" hidden onChange={(e) => importar(e.target.files?.[0])} />
         </div>
         {msg && <p style={{ fontSize: 15, margin: '10px 8px', color: T.violetaClaro }}>{msg}</p>}
+        <EmpezarDeCero />
         <p className="flojo" style={{ fontSize: 12, margin: '24px 8px' }}>
           Datos de alimentos: USDA FoodData Central (dominio público) y Open Food Facts (licencia ODbL, openfoodfacts.org).
         </p>
