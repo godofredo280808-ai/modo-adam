@@ -27,6 +27,12 @@ export type Ruta =
   | { p: 'progreso'; id: string }
   | { p: 'quePide'; id?: string }
   | { p: 'rutinaDia'; carpeta: number; dia?: string }
+  | { p: 'post'; id: string }
+  | { p: 'reto'; id: string }
+  | { p: 'crearReto'; a?: string }
+  | { p: 'perfil'; id?: string }
+  | { p: 'amigos' }
+  | { p: 'avisos' }
 
 interface Nav {
   pestana: Pestana

@@ -1,14 +1,15 @@
 import { useLiveQuery } from 'dexie-react-hooks'
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { NOMBRE_APP } from '../config'
 import { db, type Ajustes, exportarCopia, guardarAjustes, importarCopia, pedirPersistencia } from '../db'
-import { fechaDe, racha } from '../logica/progreso'
+import { fechaDe, racha, rangoGeneral, rangosMusculos } from '../logica/progreso'
+import { yo } from '../social/social'
 import { momentoAhora, sumar } from '../logica/comida'
 import { entrenoHoy, NOMBRES_DIA, diaSemana } from '../logica/semana'
 import { useNav } from '../nav'
 import { T } from '../tema'
-import { BarraPestanas, Cabecera, fmtNum, Hoja, Titulo, useAjustes, useSesiones } from '../ui/comun'
-import { IcAjustes, IcBuscar, IcCodigo, IcFuego, IcReceta } from '../ui/Iconos'
+import { BarraPestanas, Cabecera, Cara, fmtNum, Hoja, Titulo, useAjustes, useSesiones } from '../ui/comun'
+import { IcAjustes, IcBuscar, IcCodigo, IcFlecha, IcFuego, IcReceta } from '../ui/Iconos'
 import { TarjetaHoyToca } from './Entreno'
 import { Interruptor } from './Rutina'
 
@@ -237,6 +238,38 @@ function Macros({ a }: { a: Ajustes }) {
   )
 }
 
+// ---------- Perfil arriba en Ajustes ----------
+function CabeceraPerfil() {
+  const a = useAjustes()
+  const { ir } = useNav()
+  const g = rangoGeneral(rangosMusculos(useSesiones()))
+  const [social, setSocial] = useState<boolean>()
+  const [editar, setEditar] = useState(false)
+  const [nombre, setNombre] = useState('')
+  useEffect(() => { void yo().then((x) => setSocial(!!x)) }, [])
+  return (
+    <>
+      <button className="tarjeta" onClick={() => (social ? ir({ p: 'perfil' }) : (setNombre(a.nombre ?? ''), setEditar(true)))}
+        style={{ display: 'flex', alignItems: 'center', gap: 14, width: '100%', padding: 14, textAlign: 'left', marginBottom: 12 }}>
+        <Cara rango={g?.rango ?? 0} t={56} radio={17} />
+        <div style={{ flex: 1 }}>
+          <div className="tit" style={{ fontSize: 22, fontWeight: 700 }}>{a.nombre?.trim() || 'Tu perfil'}</div>
+          <div className="flojo" style={{ fontSize: 15 }}>{social ? 'Ver y editar perfil' : 'Editar nombre'}</div>
+        </div>
+        <IcFlecha />
+      </button>
+      {editar && (
+        <Hoja onCerrar={() => setEditar(false)}>
+          <div className="tit" style={{ fontSize: 22, fontWeight: 700, padding: '0 4px 10px' }}>Tu nombre</div>
+          <input className="entrada" value={nombre} maxLength={30} onChange={(e) => setNombre(e.target.value)} />
+          <button className="boton violeta" style={{ width: '100%', marginTop: 10 }} disabled={!nombre.trim()}
+            onClick={async () => { await guardarAjustes({ nombre: nombre.trim() }); setEditar(false) }}>Guardar</button>
+        </Hoja>
+      )}
+    </>
+  )
+}
+
 // ---------- Ajustes (A8, lo de esta parte) ----------
 export function PantallaAjustes() {
   const a = useAjustes()
@@ -269,6 +302,7 @@ export function PantallaAjustes() {
     <div className="pantalla">
       <Cabecera titulo="Ajustes" />
       <div className="scroll" style={{ padding: '12px 12px' }}>
+        <CabeceraPerfil />
         <div className="tarjeta" style={{ padding: '2px 16px' }}>
           {fila('Peso corporal, kg', caja(a.pesoCorporal, (v) => { if (v > 30) { void guardarAjustes({ pesoCorporal: v }); void db.pesos.put({ fecha: fechaDe(Date.now()), kg: v }) } }))}
           {fila('Objetivo de kcal', caja(a.objetivoKcal, (v) => {

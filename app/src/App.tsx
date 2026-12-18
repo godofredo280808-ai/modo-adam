@@ -11,9 +11,11 @@ import { PantallaApuntarMedidas, PantallaCuerpo, PantallaFotos, PantallaMedida, 
 import type { Clave } from './logica/medidas'
 import { PantallaMuneco, PantallaProgreso, PantallaQuePide } from './pantallas/Progreso'
 import { PantallaBuscarComida, PantallaComidasHoy, PantallaEscaner, PantallaFichaComida, PantallaReceta } from './pantallas/Comida'
-import { PantallaAjustes, PantallaBienvenida, PantallaInicio, PantallaProximamente } from './pantallas/Inicio'
+import { PantallaAjustes, PantallaBienvenida, PantallaInicio } from './pantallas/Inicio'
 import { PantallaFicha, PantallaMusculo, PantallaRangos, PantallaTodosRangos } from './pantallas/Rangos'
 import { PantallaBuscarEjercicio, PantallaEditarDia } from './pantallas/Rutina'
+import { PantallaAmigos, PantallaAvisos, PantallaCrearReto, PantallaPerfil, PantallaPost, PantallaReto, PantallaSocial } from './pantallas/Social'
+import { sincronizar } from './social/social'
 
 export default function App() {
   const { pestana, pila, ir } = useNav()
@@ -23,6 +25,12 @@ export default function App() {
     pedirPersistencia()
     // Si se cerró la app a mitad de entreno, vuelve a él
     void db.estado.get('activo').then((a) => { if (a && useNav.getState().pila.length === 0) ir({ p: 'activo' }) })
+    // Social: sube lo pendiente al abrir y al volver a la app
+    void sincronizar()
+    const v = () => { if (document.visibilityState === 'visible') void sincronizar() }
+    document.addEventListener('visibilitychange', v)
+    window.addEventListener('online', v)
+    return () => { document.removeEventListener('visibilitychange', v); window.removeEventListener('online', v) }
   }, [ir])
 
   if (ajustes === undefined) return <div className="pantalla" />
@@ -55,6 +63,12 @@ export default function App() {
       case 'muneco': return <MunecoTuyo />
       case 'progreso': return <PantallaProgreso key={r.id} id={r.id} />
       case 'quePide': return <PantallaQuePide id={r.id} />
+      case 'post': return <PantallaPost key={r.id} id={r.id} />
+      case 'reto': return <PantallaReto key={r.id} id={r.id} />
+      case 'crearReto': return <PantallaCrearReto a={r.a} />
+      case 'perfil': return <PantallaPerfil key={r.id ?? 'yo'} id={r.id} />
+      case 'amigos': return <PantallaAmigos />
+      case 'avisos': return <PantallaAvisos />
     }
   }
   switch (pestana) {
@@ -62,7 +76,7 @@ export default function App() {
     case 'entreno': return <PantallaEntreno />
     case 'rangos': return <PantallaRangos />
     case 'cuerpo': return <PantallaCuerpo />
-    case 'social': return <PantallaProximamente titulo="Social" texto="Publicaciones, retos y amigos llegan más adelante." />
+    case 'social': return <PantallaSocial />
   }
 }
 

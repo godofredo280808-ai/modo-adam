@@ -10,6 +10,7 @@ import { COLOR_RANGO, T } from '../tema'
 import { Cabecera, Cara, Dibujo, Estrellas, fmtNum, useActivo, useAhora } from '../ui/comun'
 import { IcFoto } from '../ui/Iconos'
 import { reducirFoto } from './Entreno'
+import { sincronizar } from '../social/social'
 
 // ---------- Finalizar sesión (B10) ----------
 export function PantallaFinalizar() {
@@ -28,6 +29,7 @@ export function PantallaFinalizar() {
 
   const terminar = async () => {
     const id = await finalizar({ titulo: t, texto, foto, publico })
+    void sincronizar(true)
     if (id) reemplazar({ p: 'resumen', sesion: id })
   }
 
@@ -63,7 +65,7 @@ export function PantallaFinalizar() {
           <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder="¿Qué tal ha ido?" style={{ width: '100%', background: 'none', border: 0, fontSize: 17, padding: '4px 0' }} />
         </div>
         <h3 style={{ margin: '16px 8px 8px', fontSize: 17 }}>¿Quién lo ve?</h3>
-        {[[true, 'Publicar', 'Sale en Social cuando esté listo, con ejercicios y kilos'], [false, 'Solo para mí', 'Cuenta para la racha y los rangos, pero no se ve']].map(([v, a, b]) => (
+        {[[true, 'Publicar', 'Lo ven tus amigos en Social, con ejercicios y kilos'], [false, 'Solo para mí', 'Cuenta para la racha y los rangos, pero no se ve']].map(([v, a, b]) => (
           <button key={String(v)} onClick={() => setPublico(v as boolean)} style={{
             width: '100%', textAlign: 'left', padding: '12px 16px', borderRadius: 18, marginBottom: 8,
             background: publico === v ? T.texto : T.tarjeta, color: publico === v ? T.fondo : T.texto,

@@ -67,6 +67,7 @@ export interface Sesion {
   texto?: string
   foto?: string
   publico?: boolean
+  postId?: string // ya publicado en Social
 }
 
 /** Entreno a medias: una sola fila con clave 'activo' */
@@ -201,6 +202,8 @@ export async function exportarCopia(conFotos = false) {
     estado: await db.estado.toArray(), pesos: await db.pesos.toArray(), pasos: await db.pasos.toArray(),
     alimentos: await db.alimentos.toArray(), registros: await db.registros.toArray(),
     medidas: await db.medidas.toArray(), fotos: conFotos ? await db.fotos.toArray() : undefined,
+    // Cuenta de Social (sin correo): va en la copia para no perderla al cambiar de móvil
+    social: Object.fromEntries(Object.keys(localStorage).filter((k) => k.startsWith('sb-') && k.endsWith('-auth-token')).map((k) => [k, localStorage.getItem(k)])),
   }
   return new Blob([JSON.stringify(datos)], { type: 'application/json' })
 }
@@ -221,4 +224,5 @@ export async function importarCopia(texto: string) {
     // Las fotos solo se cambian si la copia las trae
     if (d.fotos) { await db.fotos.clear(); await db.fotos.bulkAdd(d.fotos) }
   })
+  for (const [k, v] of Object.entries((d.social ?? {}) as Record<string, string | null>)) if (v) localStorage.setItem(k, v)
 }

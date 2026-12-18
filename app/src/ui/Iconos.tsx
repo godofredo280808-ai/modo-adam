@@ -34,3 +34,8 @@ export const TabEntreno = () => <I><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12
 export const TabRangos = () => <I><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 20h8" /></I>
 export const TabCuerpo = () => <I><circle cx="12" cy="4.5" r="2" /><path d="M6 9h12M12 9v6M9 21l3-6 3 6" /></I>
 export const TabSocial = () => <I><circle cx="9" cy="8" r="3" /><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 6" /></I>
+export const IcCampana = () => <I><path d="M6 16V11a6 6 0 1112 0v5l1.5 2h-15zM10 20.5a2.2 2.2 0 004 0" /></I>
+export const IcAmigos = () => <I><circle cx="9" cy="9" r="3.2" /><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6M15.5 6.2a3 3 0 010 5.6M17 14.6c2 .5 3.2 2 3.6 4.4" /></I>
+export const IcRespeto = ({ t = 20 }: { t?: number }) => <I t={t}><path d="M7 11v9H4v-9zM7 11l4-7c1.6 0 2.4 1 2 2.6L12.4 10H18a2 2 0 012 2.3l-1.2 6A2 2 0 0116.8 20H7" /></I>
+export const IcComentario = ({ t = 20 }: { t?: number }) => <I t={t}><path d="M5 5h14v10H10l-4 4v-4H5z" /></I>
+export const IcCompartir = ({ t = 20 }: { t?: number }) => <I t={t}><path d="M12 15V4M8 8l4-4 4 4M6 12v7h12v-7" /></I>
